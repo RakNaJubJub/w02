@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>File Card</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-gray-100 p-10">
+
+<div x-data="gallery()" class="max-w-4xl mx-auto">
+
+  <!-- Grid -->
+  <div class="grid grid-cols-3 gap-6">
+    <template x-for="image in images" :key="image">
+      <div class="bg-white p-2 rounded-xl shadow cursor-pointer
+                  hover:scale-105 transition"
+           @click="openImage(image)">
+
+        <img :src="'images/' + image"
+             class="w-full h-40 object-cover rounded-lg">
+
+        <p class="text-sm mt-2 text-center" x-text="image"></p>
+      </div>
+    </template>
+  </div>
+
+  <!-- Modal -->
+  <div x-show="selected"
+       x-transition
+       class="fixed inset-0 bg-black bg-opacity-70
+              flex items-center justify-center z-50"
+       @click.self="selected = null">
+
+    <div class="relative">
+      <img :src="'images/' + selected"
+           class="max-h-[80vh] rounded-xl shadow-2xl">
+
+      <button @click="selected = null"
+              class="absolute -top-4 -right-4 bg-white
+                     w-8 h-8 rounded-full shadow">
+        ✕
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function gallery() {
+  return {
+    selected: null,
+    images: [
+      "cover01.jpg",
+      "cover02.jpg",
+      "cover03.jpg",
+      "cover04.jpg",
+      "cover05.jpg",
+      "cover06.jpg",
+      "cover07.jpg",
+      "cover08.jpg",
+      "cover09.jpg"
+    ],
+    openImage(image) {
+      this.selected = image
+    }
+  }
+}
+</script>
+
+</body>
+</html>
